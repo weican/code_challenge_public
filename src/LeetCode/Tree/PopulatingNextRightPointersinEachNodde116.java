@@ -1,0 +1,56 @@
+package LeetCode.Tree;
+
+
+public class PopulatingNextRightPointersinEachNodde116 {
+    /*
+    You are given a perfect binary tree where all leaves are on the same level, and every parent has two children.
+    The binary tree has the following definition:
+
+struct Node {
+  int val;
+  Node *left;
+  Node *right;
+  Node *next;
+}
+Populate each next pointer to point to its next right node. If there is no next right node, the next pointer should be set to NULL.
+
+Initially, all next pointers are set to NULL.
+
+
+
+Follow up:
+
+You may only use constant extra space.
+Recursive approach is fine, you may assume implicit stack space does not count as extra space for this problem.
+
+     */
+    // 2 times
+    public Node connect(Node root) {
+
+        if(root == null) return null;
+        if(root.left != null) root.left.next = root.right;
+        if(root.right != null)
+            root.right.next =
+                    (root.next == null)? null : root.next.left;
+        connect(root.left);
+        connect(root.right);
+
+        return root;
+    }
+
+    public Node connect1(Node root) {
+        if(root == null) return null;
+        connectNode(root.left, root.right);
+        return root;
+    }
+
+    void connectNode(Node node1, Node node2) {
+        if(node1 == null || node2 == null) return;
+
+        node1.next = node2;
+        connectNode(node1.left, node1.right);
+        connectNode(node2.left, node2.right);
+        connectNode(node1.right, node2.left);
+
+    }
+}

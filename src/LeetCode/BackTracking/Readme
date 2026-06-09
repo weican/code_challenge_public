@@ -1,0 +1,33 @@
+https://blog.csdn.net/crystal6918/article/details/51924665
+
+递归函数的开头写好跳出条件，满足条件才将当前结果加入总结果中
+已经拿过的数不再拿 if(s.contains(num)){continue;}
+遍历过当前节点后，为了回溯到上一步，要去掉已经加入到结果list中的当前节点。
+
+//list s是已取出的数，nums是原始数组，pos是当前取第几个位置的数
+public void helper(List<Integer> s,int[] nums,int pos){
+        //跳出条件
+        if(……){
+            ……
+            return;
+        }
+        //遍历池子中的数
+        for(int i=0;i<nums.length;i++){
+            int num = nums[i];
+            //取过的数不再取
+            if(s.contains(num)){
+                continue;
+            }
+            //取出一个数
+            s.add(num);
+            //进行下一个位置的取数，pos+1
+            helper(s,nums,pos+1);
+            //重要！！遍历过此节点后，要回溯到上一步，因此要把加入到结果中的此点去除掉！
+            s.remove(s.size()-1);
+        }
+    }
+}
+
+---------------------
+版权声明：本文为CSDN博主「gigi就是我」的原创文章，遵循CC 4.0 by-sa版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/crystal6918/article/details/51924665
